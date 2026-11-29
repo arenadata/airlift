@@ -29,7 +29,6 @@ import static io.airlift.json.JsonCodec.mapJsonCodec;
 import static io.airlift.vault.VaultSecretException.Reason.DELETED_OR_DESTROYED;
 import static io.airlift.vault.VaultSecretException.Reason.INVALID_RESPONSE;
 import static io.airlift.vault.VaultSecretException.Reason.MISSING_OR_NON_STRING_FIELD;
-import static java.lang.String.format;
 import static java.util.Objects.requireNonNull;
 
 /**
@@ -58,7 +57,7 @@ public final class VaultKvClient
         requirePath(path, "KV secret path");
         VaultHttp http = session.http();
         URI uri = version == 1 ? http.uri(mount, path) : http.uri(mount, "data", path);
-        String operation = format("Failed to read Vault KV secret at %s", uri);
+        String operation = "Failed to read Vault KV secret at %s".formatted(uri);
         Map<String, Object> response;
         try {
             response = session.withToken(token -> http.getSecret(uri, Optional.of(token), RESPONSE_CODEC, operation));

@@ -53,10 +53,12 @@ final class TestingOpenBaoServer
     void createReadToken(String token, String path)
             throws Exception
     {
-        write("sys/policies/acl/" + token, """
+        write("sys/policies/acl/" + token,
+                """
                 {"policy":"path \\"%s\\" { capabilities = [\\"read\\"] }"}
                 """.formatted(path));
-        write("auth/token/create", """
+        write("auth/token/create",
+                """
                 {"id":"%s","policies":["%s"],"no_default_policy":true}
                 """.formatted(token, token));
     }

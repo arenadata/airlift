@@ -40,6 +40,7 @@ import java.util.Set;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 
+import static com.google.common.base.Throwables.getStackTraceAsString;
 import static com.google.inject.multibindings.OptionalBinder.newOptionalBinder;
 import static io.airlift.configuration.ConfigBinder.configBinder;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -219,10 +220,11 @@ public class TestBootstrap
                     assertThat(failure).hasMessageContaining("expected bootstrap failure");
                     assertThat(failure.getSuppressed())
                             .singleElement()
-                            .isInstanceOfSatisfying(LifeCycleStopException.class, cleanupFailure -> assertThat(cleanupFailure.getSuppressed())
-                                    .singleElement()
-                                    .isInstanceOfSatisfying(IllegalStateException.class, suppressed -> assertThat(suppressed)
-                                            .hasMessage("expected cleanup failure")));
+                            .satisfies(cleanupFailure -> {
+                                assertThat(cleanupFailure).hasMessage("Bootstrap cleanup failed").hasNoCause();
+                                assertThat(cleanupFailure.getSuppressed()).isEmpty();
+                            });
+                    assertThat(getStackTraceAsString(failure)).doesNotContain("expected cleanup failure");
                 });
     }
 

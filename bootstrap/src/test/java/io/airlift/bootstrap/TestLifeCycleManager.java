@@ -317,14 +317,13 @@ public class TestLifeCycleManager
     public void testInitializationFailureStopsEarlierAccumulatedInstances()
     {
         DependentInstance dependentInstance = new DependentInstance();
-        LifeCycleModule lifeCycleModule = new LifeCycleModule(List.of(
-                dependentInstance,
-                new FailingDependentInstance(dependentInstance)));
+        LifeCycleManager lifeCycleManager = new LifeCycleManager("test", List.of(), null);
+        lifeCycleManager.addInstance(dependentInstance);
 
-        assertThatThrownBy(lifeCycleModule::getLifeCycleManager)
+        assertThatThrownBy(() -> lifeCycleManager.addInstance(new FailingDependentInstance(dependentInstance)))
                 .isInstanceOf(LifeCycleStartException.class)
                 .hasRootCauseMessage("expected failure");
-        lifeCycleModule.stopAfterInitializationFailure();
+        lifeCycleManager.stopFromAnyState();
 
         assertThat(stateLog).containsExactly(
                 "postDependentInstance",

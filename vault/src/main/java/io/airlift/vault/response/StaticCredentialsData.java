@@ -16,8 +16,6 @@ package io.airlift.vault.response;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-import static java.lang.String.format;
-
 /**
  * The {@code data} object of {@link VaultStaticCredentialsResponse}. It holds an account of the
  * database and the password the server rotates for it.
@@ -35,6 +33,6 @@ public record StaticCredentialsData(
     public String toString()
     {
         // the generated toString would print the password
-        return format("StaticCredentialsData{username=%s, ttl=%s}", username, ttl);
+        return "StaticCredentialsData{username=%s, ttl=%s}".formatted(username, ttl);
     }
 }

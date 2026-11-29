@@ -31,6 +31,5 @@ public interface SecretProvider
     @Override
     default void close()
             throws Exception
-    {
-    }
+    {}
 }

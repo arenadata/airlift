@@ -39,7 +39,6 @@ import static io.airlift.vault.auth.VaultLoginMethod.issuedToken;
 import static java.lang.Math.max;
 import static java.lang.Math.min;
 import static java.lang.Math.round;
-import static java.lang.String.format;
 import static java.util.Objects.requireNonNull;
 import static java.util.concurrent.TimeUnit.SECONDS;
 
@@ -270,7 +269,7 @@ public final class LoginVaultTokenSupplier
     private boolean tokenIsStillKnown(VaultToken token)
     {
         URI uri = http.uri("auth", "token", "lookup-self");
-        String operation = format("Failed to look up the Vault token issued by %s at %s", loginMethod.description(), uri);
+        String operation = "Failed to look up the Vault token issued by %s at %s".formatted(loginMethod.description(), uri);
         try {
             http.getSecret(uri, Optional.of(token.clientToken()), LOOKUP_CODEC, operation);
             return true;
@@ -309,7 +308,7 @@ public final class LoginVaultTokenSupplier
     private Optional<VaultToken> renewSelf(VaultToken token)
     {
         URI uri = http.uri("auth", "token", "renew-self");
-        String operation = format("Failed to renew the Vault token issued by %s at %s", loginMethod.description(), uri);
+        String operation = "Failed to renew the Vault token issued by %s at %s".formatted(loginMethod.description(), uri);
         try {
             VaultLoginResponse response = http.postSecret(uri, Optional.of(token.clientToken()), ImmutableMap.of(), RENEWAL_CODEC, operation);
             return Optional.of(issuedToken(response, operation));
@@ -323,7 +322,7 @@ public final class LoginVaultTokenSupplier
     private void revokeSelf(VaultToken token)
     {
         URI uri = http.uri("auth", "token", "revoke-self");
-        String operation = format("Failed to revoke the Vault token issued by %s at %s", loginMethod.description(), uri);
+        String operation = "Failed to revoke the Vault token issued by %s at %s".formatted(loginMethod.description(), uri);
         try {
             http.postSecretExpectingNoContent(uri, token.clientToken(), ImmutableMap.of(), operation);
         }
@@ -343,7 +342,7 @@ public final class LoginVaultTokenSupplier
     {
         return new VaultException(
                 VaultException.Category.REFUSED,
-                format("The Vault token issued by %s was revoked, no token is issued while the catalog is being shut down", loginMethod.description()));
+                "The Vault token issued by %s was revoked, no token is issued while the catalog is being shut down".formatted(loginMethod.description()));
     }
 
     @VisibleForTesting

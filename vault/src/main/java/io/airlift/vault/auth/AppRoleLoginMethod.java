@@ -28,7 +28,6 @@ import java.util.Optional;
 
 import static io.airlift.json.JsonCodec.jsonCodec;
 import static io.airlift.vault.auth.VaultLoginMethod.issuedToken;
-import static java.lang.String.format;
 import static java.util.Objects.requireNonNull;
 
 /**
@@ -66,8 +65,7 @@ public final class AppRoleLoginMethod
         URI uri = http.uri("auth", mount, "login");
         // we name the mount, the role id and where the secret id comes from. Without that, a
         // rejected login looks the same as a role that expects another secret id
-        String operation = format(
-                "Failed to log in to Vault at %s using %s with role id '%s' and the secret id from %s",
+        String operation = "Failed to log in to Vault at %s using %s with role id '%s' and the secret id from %s".formatted(
                 uri,
                 description(),
                 roleId,
@@ -85,7 +83,7 @@ public final class AppRoleLoginMethod
     @Override
     public String description()
     {
-        return format("the AppRole method on mount '%s'", mount);
+        return "the AppRole method on mount '%s'".formatted(mount);
     }
 
     private String secretId()

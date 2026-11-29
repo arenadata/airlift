@@ -107,7 +107,8 @@ class TestKerberosTokenGenerator
     void testKeytabPreflightOnEveryLogin()
             throws Exception
     {
-        KerberosTokenGenerator generator = new KerberosTokenGenerator(config(),
+        KerberosTokenGenerator generator = new KerberosTokenGenerator(
+                config(),
                 (_, _) -> { throw new AssertionError("Invalid keytab must not reach JAAS"); },
                 _ -> { throw new AssertionError("Invalid keytab must not reach GSS"); });
         for (byte[] invalid : List.of(new byte[0], new byte[] {5}, new byte[] {0, 1, 2, 3}, new byte[] {5, 3})) {
@@ -128,7 +129,8 @@ class TestKerberosTokenGenerator
             AtomicInteger logouts = new AtomicInteger();
             AtomicInteger disposals = new AtomicInteger();
             Subject outer = Subject.current();
-            KerberosTokenGenerator generator = new KerberosTokenGenerator(config(),
+            KerberosTokenGenerator generator = new KerberosTokenGenerator(
+                    config(),
                     (subject, configuration) -> login(subject, configuration, logouts, phase.equals("login"), phase.equals("logout")),
                     _ -> {
                         if (phase.equals("create")) {

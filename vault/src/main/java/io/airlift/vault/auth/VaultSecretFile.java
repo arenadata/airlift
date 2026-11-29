@@ -18,7 +18,6 @@ import io.airlift.vault.VaultException;
 import java.io.IOException;
 import java.nio.file.Path;
 
-import static java.lang.String.format;
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static java.nio.file.Files.readString;
 
@@ -51,11 +50,11 @@ final class VaultSecretFile
             content = readString(file, UTF_8);
         }
         catch (IOException e) {
-            throw new VaultException(VaultException.Category.REFUSED, format("Failed to read %s %s", description, file), e);
+            throw new VaultException(VaultException.Category.REFUSED, "Failed to read %s %s".formatted(description, file), e);
         }
         String secret = content.strip();
         if (secret.isEmpty()) {
-            throw new VaultException(VaultException.Category.REFUSED, format("%s %s is empty", description, file));
+            throw new VaultException(VaultException.Category.REFUSED, "%s %s is empty".formatted(description, file));
         }
         return secret;
     }

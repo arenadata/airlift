@@ -100,7 +100,9 @@ class TestKerberosLoginMethod
             assertThat(generated.get()).as("status %s", status).isEqualTo(1);
         }
         AtomicInteger generated = new AtomicInteger();
-        VaultHttp http = new VaultHttp(new TestingHttpClient(_ -> { throw new SocketTimeoutException("secret-APREQ"); }), config(), Duration.ZERO);
+        VaultHttp http = new VaultHttp(new TestingHttpClient(_ -> {
+            throw new SocketTimeoutException("secret-APREQ");
+        }), config(), Duration.ZERO);
         assertThatThrownBy(() -> new KerberosLoginMethod(http, config(), () -> "fresh-" + generated.incrementAndGet()).login())
                 .isInstanceOf(VaultHttpException.class).hasNoCause().hasMessageNotContaining("secret-APREQ");
         assertThat(generated.get()).isEqualTo(1);
@@ -110,7 +112,9 @@ class TestKerberosLoginMethod
     void testGenerationAndJsonFailuresAreSanitized()
             throws Exception
     {
-        VaultHttp noRequest = new VaultHttp(new TestingHttpClient(_ -> { throw new AssertionError("No request expected"); }), config(), Duration.ZERO);
+        VaultHttp noRequest = new VaultHttp(new TestingHttpClient(_ -> {
+            throw new AssertionError("No request expected");
+        }), config(), Duration.ZERO);
         assertThatThrownBy(() -> new KerberosLoginMethod(noRequest, config(), () -> { throw new IllegalStateException("private-key-material"); }).login())
                 .isInstanceOf(VaultHttpException.class).hasNoCause().hasMessageNotContaining("private-key-material");
         VaultHttp badJson = new VaultHttp(new TestingHttpClient(_ -> response(200, "private-response-content")), config(), Duration.ZERO);

@@ -16,8 +16,6 @@ package io.airlift.vault.response;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-import static java.lang.String.format;
-
 /**
  * The {@code data} object of {@link VaultDynamicCredentialsResponse}. It holds the account the
  * server has just created in the database.
@@ -31,6 +29,6 @@ public record DynamicCredentialsData(
     public String toString()
     {
         // the generated toString would print the password
-        return format("DynamicCredentialsData{username=%s}", username);
+        return "DynamicCredentialsData{username=%s}".formatted(username);
     }
 }

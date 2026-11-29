@@ -28,7 +28,6 @@ import java.util.Optional;
 
 import static io.airlift.json.JsonCodec.jsonCodec;
 import static io.airlift.vault.auth.VaultLoginMethod.issuedToken;
-import static java.lang.String.format;
 import static java.util.Objects.requireNonNull;
 
 /**
@@ -69,8 +68,7 @@ public final class KubernetesLoginMethod
         // "permission denied" here has two reasons: the service account is not allowed to use this
         // role, or the server itself may no longer call the Kubernetes API. The message names
         // everything about the attempt, so an operator can tell them apart
-        String operation = format(
-                "Failed to log in to Vault at %s using %s as role '%s' with the token from %s",
+        String operation = "Failed to log in to Vault at %s using %s as role '%s' with the token from %s".formatted(
                 uri,
                 description(),
                 role,
@@ -88,6 +86,6 @@ public final class KubernetesLoginMethod
     @Override
     public String description()
     {
-        return format("the Kubernetes method on mount '%s'", mount);
+        return "the Kubernetes method on mount '%s'".formatted(mount);
     }
 }

@@ -34,7 +34,6 @@ import static com.google.common.base.Strings.isNullOrEmpty;
 import static io.airlift.json.JsonCodec.jsonCodec;
 import static java.lang.Math.max;
 import static java.lang.Math.round;
-import static java.lang.String.format;
 import static java.util.Objects.requireNonNull;
 
 /**
@@ -87,7 +86,7 @@ public class VaultClient
     {
         requireNonNull(leaseId, "leaseId is null");
         URI uri = http.uri("sys", "leases", "renew");
-        String operation = format("Failed to renew the Vault lease of the credentials for role '%s' at %s", role, uri);
+        String operation = "Failed to renew the Vault lease of the credentials for role '%s' at %s".formatted(role, uri);
         try {
             VaultLeaseRenewalResponse response = session.withToken(token -> postLeaseRenewal(uri, leaseId, token, operation));
             // the server keeps the lease but stops extending it once max_ttl is in sight, and it
@@ -120,7 +119,7 @@ public class VaultClient
     {
         requireNonNull(leaseId, "leaseId is null");
         URI uri = http.uri("sys", "leases", "revoke");
-        String operation = format("Failed to revoke the Vault lease of the credentials for role '%s' at %s", role, uri);
+        String operation = "Failed to revoke the Vault lease of the credentials for role '%s' at %s".formatted(role, uri);
         try {
             // sync is not requested: the queued default answers faster, and revocations run serially
             // while the server is shutting down. A token that expired while the catalog was running
@@ -203,7 +202,7 @@ public class VaultClient
 
     private String readOperation(URI uri)
     {
-        return format("Failed to read credentials for role '%s' from Vault at %s", role, uri);
+        return "Failed to read credentials for role '%s' from Vault at %s".formatted(role, uri);
     }
 
     /**
@@ -213,13 +212,13 @@ public class VaultClient
      */
     private VaultHttpException malformedResponse(String operation, String reason)
     {
-        return new VaultHttpException(VaultException.Category.REFUSED, 200, format("%s: %s", operation, reason));
+        return new VaultHttpException(VaultException.Category.REFUSED, 200, "%s: %s".formatted(operation, reason));
     }
 
     private String requireCredentialPart(String operation, String value, String name)
     {
         if (isNullOrEmpty(value)) {
-            throw malformedResponse(operation, format("response has no '%s', the role must issue credentials of type password", name));
+            throw malformedResponse(operation, "response has no '%s', the role must issue credentials of type password".formatted(name));
         }
         return value;
     }

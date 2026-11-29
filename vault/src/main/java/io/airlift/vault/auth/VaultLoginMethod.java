@@ -23,7 +23,6 @@ import java.time.Duration;
 
 import static com.google.common.base.Strings.isNullOrEmpty;
 import static java.lang.Math.max;
-import static java.lang.String.format;
 
 /**
  * One request to an auth mount.
@@ -49,7 +48,7 @@ public interface VaultLoginMethod
     {
         Auth auth = response == null ? null : response.auth();
         if (auth == null || isNullOrEmpty(auth.clientToken())) {
-            throw new VaultHttpException(VaultException.Category.REFUSED, 200, format("%s: response has no 'auth.client_token'", operation));
+            throw new VaultHttpException(VaultException.Category.REFUSED, 200, "%s: response has no 'auth.client_token'".formatted(operation));
         }
         return new VaultToken(auth.clientToken(), Duration.ofSeconds(max(auth.leaseDuration(), 0)), auth.renewable());
     }

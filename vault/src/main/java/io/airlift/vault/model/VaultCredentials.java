@@ -18,7 +18,6 @@ import java.util.Optional;
 
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Strings.isNullOrEmpty;
-import static java.lang.String.format;
 import static java.util.Objects.requireNonNull;
 
 /**
@@ -52,6 +51,6 @@ public record VaultCredentials(
     public String toString()
     {
         // the generated toString would print the password
-        return format("VaultCredentials{username=%s, ttl=%s, leaseId=%s, renewable=%s}", username, ttl, leaseId, renewable);
+        return "VaultCredentials{username=%s, ttl=%s, leaseId=%s, renewable=%s}".formatted(username, ttl, leaseId, renewable);
     }
 }

@@ -50,7 +50,6 @@ import static io.airlift.http.client.Request.Builder.prepareGet;
 import static io.airlift.http.client.Request.Builder.preparePost;
 import static io.airlift.http.client.StringResponseHandler.createStringResponseHandler;
 import static io.airlift.json.JsonCodec.mapJsonCodec;
-import static java.lang.String.format;
 import static java.time.temporal.ChronoUnit.MILLIS;
 import static java.util.Objects.requireNonNull;
 
@@ -196,7 +195,9 @@ public final class VaultHttp
                     postRequest(uri, Map.of("role", role))
                             .setFollowRedirects(false)
                             .setHeader(AUTHORIZATION, "Negotiate " + negotiateToken.get()),
-                    Optional.empty(), responseCodec, operation));
+                    Optional.empty(),
+                    responseCodec,
+                    operation));
         });
     }
 
@@ -292,7 +293,7 @@ public final class VaultHttp
         int statusCode = response.getStatusCode();
         // Vault and proxy errors can echo credentials without quotes or a predictable format.
         // Do not parse or include any part of the remote error body in diagnostics.
-        String message = format("%s: HTTP %s", operation, statusCode);
+        String message = "%s: HTTP %s".formatted(operation, statusCode);
         if (isRetryableStatus(statusCode)) {
             return new VaultHttpException(VaultException.Category.UNAVAILABLE, statusCode, message);
         }

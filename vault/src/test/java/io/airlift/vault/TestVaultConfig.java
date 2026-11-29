@@ -60,8 +60,11 @@ public class TestVaultConfig
             "auth.kubernetes.role",
             "auth.kubernetes.service-account-token-file");
     private static final Set<String> KERBEROS_PROPERTIES = ImmutableSet.of(
-            "auth.kerberos.mount", "auth.kerberos.role", "auth.kerberos.principal",
-            "auth.kerberos.keytab", "auth.kerberos.service-principal");
+            "auth.kerberos.mount",
+            "auth.kerberos.role",
+            "auth.kerberos.principal",
+            "auth.kerberos.keytab",
+            "auth.kerberos.service-principal");
 
     @Test
     public void testMountsOfAnUnusedAuthMethodAreRejected()

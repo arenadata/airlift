@@ -61,7 +61,7 @@ public final class VaultSecretProvider
             throw new IllegalArgumentException("Unable to resolve Vault secret: " + reason);
         }
         catch (VaultException failure) {
-            String status = failure.httpStatusCode().isPresent() ? ", HTTP " + failure.httpStatusCode().getAsInt() : "";
+            String status = failure.httpStatusCode().isPresent() ? ", HTTP " + failure.httpStatusCode().orElseThrow() : "";
             throw new IllegalArgumentException("Unable to resolve Vault secret (" + failure.category() + status + ")");
         }
         catch (RuntimeException failure) {

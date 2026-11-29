@@ -16,8 +16,6 @@ package io.airlift.vault.response;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-import static java.lang.String.format;
-
 /**
  * Response of {@code POST /v1/auth/<mount>/login} and of {@code POST /v1/auth/token/renew-self}.
  * <p>
@@ -37,7 +35,7 @@ public record VaultLoginResponse(@JsonProperty("auth") Auth auth)
         public String toString()
         {
             // the generated toString would print the token itself
-            return format("Auth{leaseDuration=%s, renewable=%s}", leaseDuration, renewable);
+            return "Auth{leaseDuration=%s, renewable=%s}".formatted(leaseDuration, renewable);
         }
     }
 }

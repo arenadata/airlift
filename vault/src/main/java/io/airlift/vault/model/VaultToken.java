@@ -17,7 +17,6 @@ import java.time.Duration;
 
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Strings.isNullOrEmpty;
-import static java.lang.String.format;
 import static java.util.Objects.requireNonNull;
 
 /**
@@ -44,6 +43,6 @@ public record VaultToken(String clientToken, Duration ttl, boolean renewable)
     public String toString()
     {
         // the generated implementation would leak the token
-        return format("VaultToken{ttl=%s, renewable=%s}", ttl, renewable);
+        return "VaultToken{ttl=%s, renewable=%s}".formatted(ttl, renewable);
     }
 }

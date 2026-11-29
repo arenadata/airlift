@@ -56,7 +56,6 @@ import static io.airlift.vault.VaultException.Category.UNAVAILABLE;
 import static io.airlift.vault.auth.LoginVaultTokenSupplier.MAX_SUPERSEDED_TOKENS;
 import static io.airlift.vault.enums.VaultAuthMethod.APPROLE;
 import static io.airlift.vault.enums.VaultAuthMethod.KUBERNETES;
-import static java.lang.String.format;
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static java.util.concurrent.Executors.newFixedThreadPool;
 import static java.util.concurrent.TimeUnit.DAYS;
@@ -952,15 +951,14 @@ public class TestVaultLoginTokenSupplier
 
     private static String loginResponse(String clientToken, long leaseDuration, boolean renewable)
     {
-        return format(
-                """
-                {
-                  "lease_id": "",
-                  "lease_duration": 0,
-                  "renewable": false,
-                  "auth": {"client_token": "%s", "lease_duration": %s, "renewable": %s, "token_type": "service"}
-                }
-                """,
+        return """
+               {
+                 "lease_id": "",
+                 "lease_duration": 0,
+                 "renewable": false,
+                 "auth": {"client_token": "%s", "lease_duration": %s, "renewable": %s, "token_type": "service"}
+               }
+               """.formatted(
                 clientToken,
                 leaseDuration,
                 renewable);
@@ -968,12 +966,11 @@ public class TestVaultLoginTokenSupplier
 
     private static String batchLoginResponse(String clientToken, long leaseDuration)
     {
-        return format(
-                """
-                {
-                  "auth": {"client_token": "%s", "lease_duration": %s, "renewable": false, "token_type": "batch"}
-                }
-                """,
+        return """
+               {
+                 "auth": {"client_token": "%s", "lease_duration": %s, "renewable": false, "token_type": "batch"}
+               }
+               """.formatted(
                 clientToken,
                 leaseDuration);
     }
