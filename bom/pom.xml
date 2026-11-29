@@ -5,7 +5,7 @@
     <parent>
         <groupId>io.airlift</groupId>
         <artifactId>airlift</artifactId>
-        <version>457</version>
+        <version>457.1-4.6.0-0</version>
     </parent>
     <artifactId>bom</artifactId>
     <packaging>pom</packaging>
@@ -155,6 +155,12 @@
 
             <dependency>
                 <groupId>io.airlift</groupId>
+                <artifactId>secrets-vault-plugin</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>io.airlift</groupId>
                 <artifactId>security</artifactId>
                 <version>${project.version}</version>
             </dependency>
@@ -180,6 +186,12 @@
             <dependency>
                 <groupId>io.airlift</groupId>
                 <artifactId>tracing</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>io.airlift</groupId>
+                <artifactId>vault</artifactId>
                 <version>${project.version}</version>
             </dependency>
         </dependencies>

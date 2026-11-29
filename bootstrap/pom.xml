@@ -5,7 +5,7 @@
     <parent>
         <groupId>io.airlift</groupId>
         <artifactId>airlift</artifactId>
-        <version>457</version>
+        <version>457.1-4.6.0-0</version>
     </parent>
     <artifactId>bootstrap</artifactId>
     <packaging>jar</packaging>
@@ -58,6 +58,11 @@
         <dependency>
             <groupId>jakarta.annotation</groupId>
             <artifactId>jakarta.annotation-api</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>jakarta.inject</groupId>
+            <artifactId>jakarta.inject-api</artifactId>
         </dependency>
 
         <dependency>
@@ -117,6 +122,7 @@
                     <environmentVariables>
                         <TEST_KEY>test_value</TEST_KEY>
                         <FOO_PASSWORD>superSecretPassword</FOO_PASSWORD>
+                        <BOOTSTRAP_LITERAL_SECRET>literal-${ENV:FOO_PASSWORD}</BOOTSTRAP_LITERAL_SECRET>
                     </environmentVariables>
                 </configuration>
             </plugin>
