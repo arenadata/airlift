@@ -49,6 +49,7 @@ import java.io.UncheckedIOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -65,6 +66,7 @@ import static io.airlift.configuration.ConfigurationLoader.getSystemProperties;
 import static io.airlift.configuration.ConfigurationLoader.loadPropertiesFrom;
 import static io.airlift.configuration.TomlConfiguration.createTomlConfiguration;
 import static java.lang.Boolean.parseBoolean;
+import static java.util.Collections.newSetFromMap;
 import static java.util.Objects.requireNonNull;
 
 /**
@@ -612,9 +614,30 @@ public class Bootstrap
             close();
         }
         catch (RuntimeException cleanupFailure) {
-            // Cleanup failures may contain provider credentials. Preserve only a safe summary.
-            failure.addSuppressed(new RuntimeException("Bootstrap cleanup failed"));
+            // Cleanup failure messages may contain provider credentials.
+            // Keep the exception types and stack traces, but drop every message.
+            failure.addSuppressed(withoutMessages(
+                    cleanupFailure,
+                    "Bootstrap cleanup failed: " + cleanupFailure.getClass().getName(),
+                    newSetFromMap(new IdentityHashMap<>())));
         }
+    }
+
+    private static RuntimeException withoutMessages(Throwable throwable, String message, Set<Throwable> visited)
+    {
+        RuntimeException copy = new RuntimeException(message);
+        copy.setStackTrace(throwable.getStackTrace());
+        if (!visited.add(throwable)) {
+            return copy;
+        }
+        Throwable cause = throwable.getCause();
+        if (cause != null) {
+            copy.initCause(withoutMessages(cause, cause.getClass().getName(), visited));
+        }
+        for (Throwable suppressed : throwable.getSuppressed()) {
+            copy.addSuppressed(withoutMessages(suppressed, suppressed.getClass().getName(), visited));
+        }
+        return copy;
     }
 
     private void notifyInitialized(List<BootstrapListener> listeners, Injector injector)

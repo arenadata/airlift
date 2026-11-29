@@ -221,8 +221,16 @@ public class TestBootstrap
                     assertThat(failure.getSuppressed())
                             .singleElement()
                             .satisfies(cleanupFailure -> {
-                                assertThat(cleanupFailure).hasMessage("Bootstrap cleanup failed").hasNoCause();
-                                assertThat(cleanupFailure.getSuppressed()).isEmpty();
+                                assertThat(cleanupFailure)
+                                        .hasMessage("Bootstrap cleanup failed: " + LifeCycleStopException.class.getName())
+                                        .hasNoCause();
+                                assertThat(cleanupFailure.getSuppressed())
+                                        .singleElement()
+                                        .satisfies(stopFailure -> {
+                                            assertThat(stopFailure).hasMessage(IllegalStateException.class.getName()).hasNoCause();
+                                            assertThat(stopFailure.getStackTrace())
+                                                    .anyMatch(frame -> frame.getClassName().equals(FailingStopInstance.class.getName()));
+                                        });
                             });
                     assertThat(getStackTraceAsString(failure)).doesNotContain("expected cleanup failure");
                 });

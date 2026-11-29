@@ -169,7 +169,7 @@ class TestBootstrapCleanup
             Throwable thrown = catchThrowable(bootstrap::initialize);
             assertThat(thrown).hasMessageContaining("provision failed");
             assertThat(thrown.getSuppressed()).singleElement()
-                    .satisfies(cleanup -> assertThat(cleanup).hasMessage("Bootstrap cleanup failed"));
+                    .satisfies(cleanup -> assertThat(cleanup).hasMessageStartingWith("Bootstrap cleanup failed: "));
             assertThat(getStackTraceAsString(thrown)).doesNotContain(secret);
         }
     }
