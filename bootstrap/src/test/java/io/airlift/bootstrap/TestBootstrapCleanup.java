@@ -868,6 +868,7 @@ class TestBootstrapCleanup
         @Inject
         public void inject(DependencyResource dependency)
         {
+            assertThat(dependency).isNotNull();
             events.add("injection");
             throw new IllegalStateException("member injection failed");
         }
