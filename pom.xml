@@ -9,7 +9,7 @@
     </parent>
 
     <artifactId>airlift</artifactId>
-    <version>457.1-4.6.0-0</version>
+    <version>457.1-4.6.1</version>
     <packaging>pom</packaging>
 
     <name>airlift</name>
@@ -84,7 +84,7 @@
     <scm>
         <connection>scm:git:git://github.com/arenadata/airlift.git</connection>
         <developerConnection>scm:git:git@github.com:arenadata/airlift.git</developerConnection>
-        <tag>457.1-4.6.0-0</tag>
+        <tag>457.1-4.6.1</tag>
         <url>https://github.com/arenadata/airlift/tree/master</url>
     </scm>
 
